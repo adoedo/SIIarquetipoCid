@@ -1,0 +1,388 @@
+{
+	"info": {
+		"_postman_id": "utilitario-ms-collection",
+		"name": "UtilitarioMS - Collection",
+		"description": "Colección completa de endpoints del proyecto UtilitarioMS",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Usuarios",
+			"item": [
+				{
+					"name": "Listar todos los usuarios",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/usuarios",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "usuarios"]
+						}
+					}
+				},
+				{
+					"name": "Obtener usuario por ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/usuarios/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "usuarios", "1"]
+						}
+					}
+				},
+				{
+					"name": "Obtener usuarios activos",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/usuarios/activos",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "usuarios", "activos"]
+						}
+					}
+				},
+				{
+					"name": "Buscar usuarios por nombre",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/usuarios/buscar?nombre=Juan",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "usuarios", "buscar"],
+							"query": [
+								{
+									"key": "nombre",
+									"value": "Juan"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Buscar usuario por email",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/usuarios/email/juan.perez@example.com",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "usuarios", "email", "juan.perez@example.com"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Errores",
+			"item": [
+				{
+					"name": "Base de Datos",
+					"item": [
+						{
+							"name": "Error - Tabla inexistente",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/errores/bd/tabla-inexistente",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "errores", "bd", "tabla-inexistente"]
+								}
+							}
+						},
+						{
+							"name": "Error - Tipo de dato o tamaño",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/errores/bd/tipo-dato-tamano",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "errores", "bd", "tipo-dato-tamano"]
+								}
+							}
+						},
+						{
+							"name": "Error - Sintaxis SQL incorrecta",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/errores/bd/sintaxis-incorrecta",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "errores", "bd", "sintaxis-incorrecta"]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "Feign",
+					"item": [
+						{
+							"name": "Error - URL mal puesta (404)",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/errores/feign/url-mal-puesta",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "errores", "feign", "url-mal-puesta"]
+								}
+							}
+						},
+						{
+							"name": "Error - Timeout",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/errores/feign/timeout",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "errores", "feign", "timeout"]
+								}
+							}
+						},
+						{
+							"name": "Error - Servidor (500)",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/errores/feign/error-servidor",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "errores", "feign", "error-servidor"]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "Formato",
+					"item": [
+						{
+							"name": "Error - JSON mal formado",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/errores/formato/json-mal-formado",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "errores", "formato", "json-mal-formado"]
+								}
+							}
+						},
+						{
+							"name": "Error - Fecha inválida",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/errores/formato/fecha-invalida",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "errores", "formato", "fecha-invalida"]
+								}
+							}
+						},
+						{
+							"name": "Error - Número inválido",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/errores/formato/numero-invalido",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "errores", "formato", "numero-invalido"]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "Sistema",
+					"item": [
+						{
+							"name": "Error - NullPointerException",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/errores/sistema/null-pointer",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "errores", "sistema", "null-pointer"]
+								}
+							}
+						},
+						{
+							"name": "Error - ArrayIndexOutOfBounds",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/errores/sistema/array-index-out-of-bounds",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "errores", "sistema", "array-index-out-of-bounds"]
+								}
+							}
+						},
+						{
+							"name": "Error - IndexOutOfBounds",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/errores/sistema/index-out-of-bounds",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "errores", "sistema", "index-out-of-bounds"]
+								}
+							}
+						},
+						{
+							"name": "Error - ClassCastException",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/errores/sistema/class-cast",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "errores", "sistema", "class-cast"]
+								}
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Monitoreo",
+			"item": [
+				{
+					"name": "Consulta BD simple",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/monitoreo/consulta-bd-simple",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "monitoreo", "consulta-bd-simple"]
+						}
+					}
+				},
+				{
+					"name": "Consulta BD + Servicio externo",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/monitoreo/consulta-bd-servicio-externo",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "monitoreo", "consulta-bd-servicio-externo"]
+						}
+					}
+				},
+				{
+					"name": "Procesamiento pesado",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/monitoreo/procesamiento-pesado",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "monitoreo", "procesamiento-pesado"]
+						}
+					}
+				},
+				{
+					"name": "Servicio padre con submétodos",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/monitoreo/servicio-padre-submetodos",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "monitoreo", "servicio-padre-submetodos"]
+						}
+					}
+				},
+				{
+					"name": "Estadísticas de performance",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/monitoreo/estadisticas-performance",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "monitoreo", "estadisticas-performance"]
+						}
+					}
+				},
+				{
+					"name": "Limpiar métricas",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/monitoreo/limpiar-metricas",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "monitoreo", "limpiar-metricas"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Utilidades",
+			"item": [
+				{
+					"name": "Usuarios paginados",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/utilidades/usuarios-paginados?pagina=0&tamano=10&campo=nombre&direccion=ASC",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "utilidades", "usuarios-paginados"],
+							"query": [
+								{
+									"key": "pagina",
+									"value": "0",
+									"description": "Número de página (0-indexed)"
+								},
+								{
+									"key": "tamano",
+									"value": "10",
+									"description": "Tamaño de la página"
+								},
+								{
+									"key": "campo",
+									"value": "nombre",
+									"description": "Campo para ordenar (opcional)",
+									"disabled": true
+								},
+								{
+									"key": "direccion",
+									"value": "ASC",
+									"description": "Dirección: ASC o DESC (opcional)",
+									"disabled": true
+								}
+							]
+						}
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8095",
+			"type": "string"
+		}
+	]
+}
+

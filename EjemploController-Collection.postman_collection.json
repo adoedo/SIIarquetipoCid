@@ -1,0 +1,240 @@
+{
+	"info": {
+		"_postman_id": "ejemplo-controller-collection",
+		"name": "EjemploController - Proyecto Base SII",
+		"description": "Colección de endpoints para probar el EjemploController con operaciones CRUD y llamadas a servicios externos",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Crear Producto",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"codigo\": \"PROD001\",\n  \"nombre\": \"Producto Ejemplo\",\n  \"descripcion\": \"Descripción del producto de ejemplo\",\n  \"precio\": 99.99,\n  \"stock\": 50,\n  \"categoria\": \"ELECTRONICA\",\n  \"activo\": true\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8095/api/ejemplo/productos",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8095",
+					"path": [
+						"api",
+						"ejemplo",
+						"productos"
+					]
+				},
+				"description": "Crea un nuevo producto en la base de datos"
+			}
+		},
+		{
+			"name": "2. Listar Todos los Productos Activos",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8095/api/ejemplo/productos",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8095",
+					"path": [
+						"api",
+						"ejemplo",
+						"productos"
+					]
+				},
+				"description": "Obtiene todos los productos activos de la base de datos"
+			}
+		},
+		{
+			"name": "3. Obtener Producto por ID",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8095/api/ejemplo/productos/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8095",
+					"path": [
+						"api",
+						"ejemplo",
+						"productos",
+						"1"
+					]
+				},
+				"description": "Obtiene un producto específico por su ID"
+			}
+		},
+		{
+			"name": "4. Obtener Producto por Código",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8095/api/ejemplo/productos/codigo/PROD001",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8095",
+					"path": [
+						"api",
+						"ejemplo",
+						"productos",
+						"codigo",
+						"PROD001"
+					]
+				},
+				"description": "Obtiene un producto específico por su código"
+			}
+		},
+		{
+			"name": "5. Actualizar Producto",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"nombre\": \"Producto Actualizado\",\n  \"descripcion\": \"Nueva descripción del producto\",\n  \"precio\": 149.99,\n  \"stock\": 30,\n  \"categoria\": \"ELECTRONICA\",\n  \"activo\": true\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8095/api/ejemplo/productos/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8095",
+					"path": [
+						"api",
+						"ejemplo",
+						"productos",
+						"1"
+					]
+				},
+				"description": "Actualiza un producto existente por su ID"
+			}
+		},
+		{
+			"name": "6. Eliminar Producto (Soft Delete)",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8095/api/ejemplo/productos/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8095",
+					"path": [
+						"api",
+						"ejemplo",
+						"productos",
+						"1"
+					]
+				},
+				"description": "Elimina un producto (soft delete - marca como inactivo)"
+			}
+		},
+		{
+			"name": "7. Buscar Productos por Categoría",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8095/api/ejemplo/productos/categoria?categoria=ELECTRONICA",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8095",
+					"path": [
+						"api",
+						"ejemplo",
+						"productos",
+						"categoria"
+					],
+					"query": [
+						{
+							"key": "categoria",
+							"value": "ELECTRONICA"
+						}
+					]
+				},
+				"description": "Busca productos activos por categoría"
+			}
+		},
+		{
+			"name": "8. Buscar Productos con Bajo Stock (Query Compleja)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8095/api/ejemplo/productos/bajo-stock",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8095",
+					"path": [
+						"api",
+						"ejemplo",
+						"productos",
+						"bajo-stock"
+					]
+				},
+				"description": "Busca productos con bajo stock usando una query compleja (menor al 10% del promedio)"
+			}
+		},
+		{
+			"name": "9. Crear Producto con Servicio Externo (BD + Feign)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"codigo\": \"PROD002\",\n  \"nombre\": \"Producto con Info Externa\",\n  \"descripcion\": \"Este producto obtendrá información de un servicio externo\",\n  \"precio\": 199.99,\n  \"stock\": 25,\n  \"categoria\": \"TECNOLOGIA\",\n  \"activo\": true\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8095/api/ejemplo/productos-con-externo",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8095",
+					"path": [
+						"api",
+						"ejemplo",
+						"productos-con-externo"
+					]
+				},
+				"description": "Crea un producto y llama a un servicio externo. Si falla el servicio externo, el GlobalExceptionHandler capturará la excepción"
+			}
+		}
+	]
+}
+

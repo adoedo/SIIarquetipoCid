@@ -1,0 +1,72 @@
+/**
+ * PLANTILLA DE CONFIGURACIÓN DE DATA SOURCE
+ * 
+ * INSTRUCCIONES DE USO:
+ * 1. Renombrar este archivo de "Sgf2DataSourceConfig.javaconfigurar" a "Sgf2DataSourceConfig.java"
+ * 2. Reemplazar los packages específicos del proyecto:
+ *    - "arsii.taf.sgf2cloud.ms.repository" → "TU_PACKAGE_BASE.ms.repository"
+ *    - "arsii.taf.sgf2cloud.ms.entity" → "TU_PACKAGE_BASE.ms.entity"
+ * 3. Ajustar los nombres de los beans si es necesario según tu configuración
+ * 4. Verificar que las dependencias en pom.xml incluyan JPA y el driver de tu BD
+ * 
+ * NOTA: Este archivo NO se compila automáticamente porque tiene extensión .javaconfigurar
+ * Solo será incluido en la compilación después de renombrarlo a .java
+ * 
+ * @author Adolfo Cid Pino
+ * @version 1.0 - Plantilla
+ */
+package arsii.negocio.proyecto.ms.config;
+
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.boot.jdbc.DataSourceBuilder;
+import org.springframework.boot.orm.jpa.EntityManagerFactoryBuilder;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Primary;
+import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
+import org.springframework.orm.jpa.JpaTransactionManager;
+import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.annotation.EnableTransactionManagement;
+
+import jakarta.persistence.EntityManagerFactory;
+import javax.sql.DataSource;
+
+@Configuration
+@EnableTransactionManagement
+@EnableJpaRepositories(
+        entityManagerFactoryRef = "primaryEntityManagerFactory",
+        transactionManagerRef = "primaryTransactionManager",
+        basePackages = { "arsii.negocio.proyecto.ms.repository" } // ⚠️ CAMBIAR: Reemplazar con tu package base
+)
+public class DataSourceConfig {
+
+    @Primary
+    @Bean(name = "springDataSource")
+    @ConfigurationProperties(prefix="spring.datasource")
+    public DataSource springDataSource() {
+        return DataSourceBuilder.create().build();
+    }
+
+    
+    @Primary
+    @Bean(name = "primaryEntityManagerFactory")
+    public LocalContainerEntityManagerFactoryBean primaryEntityManagerFactory(EntityManagerFactoryBuilder builder,
+                                                                              @Qualifier("springDataSource") DataSource springDataSource) {
+        return builder
+                .dataSource(springDataSource)
+                .packages("arsii.negocio.proyecto.ms.entity") // ⚠️ CAMBIAR: Reemplazar con tu package base
+                .build();
+    }
+
+    @Primary
+    @Bean(name = "primaryTransactionManager")
+    @ConfigurationProperties("spring.jpa")
+    public PlatformTransactionManager primaryTransactionManager(
+            @Qualifier("primaryEntityManagerFactory") EntityManagerFactory primaryEntityManagerFactory) {
+        return new JpaTransactionManager(primaryEntityManagerFactory);
+    }
+
+}
+

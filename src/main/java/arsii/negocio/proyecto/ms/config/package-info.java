@@ -1,0 +1,1 @@
+package arsii.negocio.proyecto.ms.config;
